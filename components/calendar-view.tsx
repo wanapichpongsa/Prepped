@@ -1,5 +1,8 @@
 "use dom"
 import breakfastImage from "@/assets/images/breakfast.png";
+import dinnerImage from "@/assets/images/dinner.png";
+import lunchImage from "@/assets/images/lunch.png";
+import snackImage from "@/assets/images/snack.png";
 import { rootStore } from "@/stores/root";
 import { Image } from "expo-image";
 import { observer } from "mobx-react-lite";
@@ -35,16 +38,19 @@ const CalendarView = observer(function CalendarView() {
                     {time} - {activity.endTime}
                   </div>
                 </div>
-                {activity.activity === "Breakfast" && (
-                  <div id="activity-icon" className="flex items-center justify-center">
-                    <Image
-                      style={{ width: 40, height: 40 }}
-                      source={breakfastImage}
-                      alt={activity.activity}
-                      contentFit="contain"
-                    />
-                  </div>
-                )}
+                <div id="activity-icon" className="flex items-center justify-center">
+                  <Image
+                    style={{ width: 40, height: 40 }}
+                    source={
+                      activity.activity === "Breakfast" ? breakfastImage :
+                      activity.activity === "Lunch" ? lunchImage :
+                      activity.activity === "Dinner" ? dinnerImage :
+                      snackImage
+                    }
+                    alt={activity.activity}
+                    contentFit="contain"
+                  />
+                </div>
               </div>
             ))}
           </div>
